@@ -1,0 +1,1076 @@
+<!-- This is meant to reference Wikipedia's layout as closely as possible, including certain formatting quirks or certain turns of phrase. Change any and all things you feel like, this is mostly because I'm a bitch who loves realism.
+ For easy searching:
+{ anything in here } - placeholder text, search for the squiggly brackets.  
+name - replace with whatever name you want your character to be referred to - formally probably you'll want the last name rather than the first name but you can do what you like
+{{!Character Full Name!}} - replace with full name - this is also safehou-se.vercel.app compatible, thuogh many elements are not. In most cases, you'll want to refer to your character by last name, though.
+{{!Comments page!}} - your character's comments page
+{{!Comments page!}} - your character's history page
+
+Code explanations:
+  <span title=""> creates hover text; can be used for anything that needs a hover text, like the tooltips for citations
+  <span style=""> lets you CSS-style html spans without giving you access to actual CSS like you have to pay for
+  <div style="display: grid; grid-template-columns: size1%, size2%, size3%..."> with nested <div style="display:inline-block; float:(left/right);" allows you to stack sections of content next to one another with (relatively) responsive resizing
+  <a id="name" name="name"></a> and <a href="#name"> allows you to insert 'anchor links' on the page that lead to one another, useful for formatting footnotes that link to the places they were cited. pairing this with the <title =""> attribute allows you to create custom hovertext as well.
+
+Inline codes to copy-paste:
+    <span style="color: #0060df; text-decoration: underline;" title="However much you want of the first paragraph of the page you're talking about">{A thing with a wiki page}</span>
+    <span style="color: #ba0000; text-decoration: underline;" title="{page title} (page does not exist)">{A thing without a wiki page}</span>
+    <a href="#{Footnote anchor name}" style="color: #0060df; text-decoration: underline; vertical-align: super; font-size: smaller;" title="{Fake citation full text}">[{footnote number}]</a><a id="{Footnote return name}" name="{Footnote return name}"></a>
+-->
+
+<!-- Actual code starts below. -->
+
+<!-- The below <div> tag makes the background color - without it, there's no guarantee of a white background! Very important, do not touch! Also if you use a code editor that lets you collapse sections in div tags, collapsing this collapses the entire set of code except for the footer, so don't do that if you're just trying to make this easier to read..-->
+    <div name="main background" class="container"
+    style="background-color:#FFF;
+    border-left:solid #A7D7F9 2px;
+    border-bottom: solid #A7D7F9 1px;
+    font-family:sans-serif;
+    font-size: 15px;
+    min-width:100%;
+    padding:0;
+    margin:0;
+">
+
+    <!-- This is the header section. It was kind of a headache to lay out, so unfortunately I can't really give a lot of advice on how to change it up. Try specifically to avoid messing with the 'flex' elements, UNLESS you want to change the names of the  different tabs - in which case you may want to change the 'flex-basis' lines to different pixel widths. -->
+    <div class="container flex-row"
+        name="header container"
+        style="
+            margin: 0;
+            justify-content: center
+            padding: 0;
+            border-bottom-style: solid;
+            border-bottom-width: 1px;
+            display: flex;
+            flex-wrap: wrap;            
+            gap: 0px;
+            min-width: 100%;
+            padding: 10px;
+            padding-top:20px;
+            height: 1px;
+            margin-bottom:40px;
+    ">
+
+        <!-- Left section (Article and Talk tabs) -->
+        <div name="top left"
+            style="
+                color: #000000;
+                font-size: 12px;
+                line-height: 14.6333px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                flex-basis: 90px;
+                flex-grow: 0.08;
+                padding: 0px;
+                height: 40px;
+        ">
+
+            <!-- Article tab -->
+            <div style="
+                flex: 1.3;
+                padding: 5px 0;
+                background-color: #FFF;
+                text-align: center;
+            ">
+
+                <span style="line-height: 3.375;">
+                 Article
+                </span>
+            </div>
+          
+            <!-- Talk tab - this leads to the comments page in this layout, but you don't have to do that. -->
+            <div style="
+                flex: 1;
+                background-image: linear-gradient(rgba(167,215,249,0) 0px, rgba(167, 215, 249, 0.5) 99%);
+                padding: 5px 0;
+                border-width: 0px 1px 2px 1px;
+                border-style: solid;
+                border-image: linear-gradient(#FFF 1%, #7AC2F6 100%) 1;
+                text-align: center;
+                height: 40px;
+            ">
+
+                <a href="https://toyhou.se/26383819.f2u-wikipedia-vector-skin-code/comments"
+                    style="
+                        color: rgb(6, 69, 173);
+                        line-height: 3.375;"
+                    title="Leave a comment!
+                ">
+                Talk
+                </a>
+            </div>
+        </div>
+       
+        <!-- Spaacer -->
+       
+        <div name="spacer" style="
+            background-image: linear-gradient(#FFF 30%, #F8F8F8 99%);
+            padding: 0px;
+            flex-grow: 1;
+            border-width: 0px 1px 2px 1px;
+            border-style: solid;
+            border-image: linear-gradient(#FFF 1%, #7AC2F6 100%) 1;
+            font-size: 12px;
+            height: 40px;
+        ">
+
+       </div>
+       
+        <!-- Right section (Read, View Source, View History, and Search Box) -->
+       
+        <div name="top right"
+            style="
+                flex-basis: 230px;
+                flex-grow: 0.5;
+                color: #000000;
+                font-size: 12px;
+                line-height: 14.6333px;
+                display: flex;
+                flex-wrap: wrap;
+                padding: 0px;
+                height: 40px;
+        ">
+           
+            <!-- Read -->
+            <div style="
+                flex: 0.3;
+                padding: 5px 0;
+                text-align: center;
+            ">
+                <span style="line-height: 3.375;" class="text-truncate">
+                Read</span>
+            </div>
+           
+            <!-- View Source - I have it linking to comments as well, but you can do whatever.
+            I don't recommend taking the "this page is protected..." stext off unless you want to manually add a ton of "[edit]" brackets in next to each paragraph title though. -->
+            <div style="
+                    flex:0.5;
+                    background-image: linear-gradient(rgba(167,215,249,0) 0px, rgba(167, 215, 249, 0.5) 99%);
+                    padding: 5px 0;
+                    border-width: 0px 1px 2px 1px;
+                    border-style: solid;
+                    border-image: linear-gradient(#FFF 1%, #7AC2F6 100%) 1;
+                    text-align: center;
+                    height: 40px;
+                ">
+                    <a class="text-truncate"
+                        href="{{!Comments page!}}"
+                        style="
+                            color: rgb(6, 69, 173);
+                            line-height: 3.375;"
+                        title="This page is protected. You can view its source [Alt+Shift+e]">
+                        View Source
+                    </a>
+                </div>
+               
+                <!-- View History - I have this linking to 'history; this might be a silly choice but it does make my own life easier when I want to make changes and they don't come out as good as I want them to.-->
+                <div style="
+                    flex: 0.5;
+                    background-image: linear-gradient(rgba(167,215,249,0) 0px, rgba(167, 215, 249, 0.5) 99%);
+                    padding: 5px 0;
+                    border-width: 0px 1px 2px 1px;
+                    border-style: solid;
+                    border-image: linear-gradient(#FFF 1%, #7AC2F6 100%) 1;
+                    text-align: center;
+                    height: 40px;
+                ">
+                    <a class="text-truncate"
+                        href="{{!History page!}}/"
+                        style="
+                            color: rgb(6, 69, 173);
+                            line-height: 3.375;" title="Past revisions of this page [Alt+Shift+h]
+                    ">
+                    View History
+                    </a>
+                </div>
+               
+                <!-- Search Box -->
+                <div
+                    class="d-none d-md-flex"
+                    style="
+                    background-image: linear-gradient(#FFF 30%, #F8F8F8 99%);
+                    padding: 0px;
+                    flex: 1;
+                    border-width: 0px 1px 2px 1px;
+                    border-style: solid;
+                    border-image: linear-gradient(#FFF 1%, #7AC2F6 100%) 1;
+                    font-size: 12px;
+                    height: 40px;">
+                   
+                    <div
+                        style="
+                        display: inline-flex;
+                        align-items: center;
+                        background-color: #fff;
+                        border: 1px solid #555555;
+                        border-radius: 3px;
+                        padding: 3px;
+                        margin-left: 5px;
+                        margin-top:6px;
+                        flex-grow: 0;
+                        min-width: 10px;
+                        max-width: 200px;
+                        height: 30px;
+                        width: 100%;
+                        font-size: 14px;
+                        padding-right: 10px;">
+                            <p class ="text-truncate" style="font-size:12px"> Search {{!fake wiki!}}</P><div style="flex-grow: 1;"></div> <i class="fas fa-search text-end"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+   
+
+<!-- This is where the main content of the page starts. -->
+<div
+    class="container"
+    name="Page Contents"
+    style="
+        min-width:100%;
+        padding-top: 1.25em;
+        padding-right: 1.5em;
+        padding-bottom: 1.5em;
+        padding-left: 1.5em;
+        color: black;
+        font-size: calc(1em * 0.875);
+        line-height: 1.6;">
+
+    <!-- This is the title of the page.-->
+    <h1 name="{name of the character/page}"
+        style="color: #000000;
+        margin-bottom: 0em;
+        padding: 0;
+        font-family: 'Linux Libertine','Georgia','Times','Source Serif Pro',serif;
+        line-height: 1.375;
+        border-bottom-style: solid;
+        border-width: 1px;
+        border-color: #ededf0;">{{!Character Full Name!}}, (any disambiguation information in parentheses)}</h1>
+         
+    <!-- Attribution line. Don't use the "Wikipedia" trademark anywhere - that is in fact a trademark and they are unlikely to come C&D you but like, they can. Don't worry yourself, make up a more fun fake wiki instead. -->
+    <p style="color: #000000;
+    font-size: 92%;">
+     From {{!fake wiki!}}, the {nonexistent (or other adjective, make one up!)} encyclopedia</p>
+     
+     <!-- Optional disambiguation line. -->
+     <!-- If there are:
+        - other characters who use the same name
+        - clones of your character running around
+        - anything else that might be named the same thing as your character, eg: cities, book characters, movies, etc
+        you should put that in here, and link to either those or use the 'title' function to create hover-text that explains it. -->
+     <p style="font-size: 84%;
+        line-height: 1.2em;
+        margin: 0 0 1.4em 1em;
+        color: #54595d;
+        width: auto;">
+     <em>Several terms redirect here. For other uses, see <a href="{link_to_wherever}" style="color: #0060df;" title="{name} (disambiguation) This title relates to more than one page. See similar">{name} (disambiguation)</a>, and <a href="{link_to_wherever}" style="color: #0060df;" title="{name} (disambiguation) This title relates to more than one page. See similar">{name} (disambiguation)</a>.</em>
+</p>
+
+<!-- This entire section is optional - it lets you put a little flair at the top of the page to indicate something is wrong with the contents of the page. I think it's a lot of fun to have on a fake wiki page!
+If you want to hide it, you can comment it out or just delete it entirely.
+
+optional text that I think might be most fun to put on:
+    "This article <b>may have been created or edited in return for undisclosed payments</b>, a violation of {fake wiki name}'s <span style="color:#0060df">terms of use</span>. It may require cleanup to comply with Wipikedia's <span style="color:#0060df">content policies</span>, particularly <span style="color:#0060df">neutral point of view</span>."
+
+    "The <b><span style="color:#0060df">neutrality</span> of this article is disputed</b>. Relevant discussion may be found on the talk page. Please do not remove this message until conditions to do so are met. <span style="text-size: smaller">(<span style="color:#0060df">Learn how and when to remove this template message</span>)</span>"
+
+    "This article <b>may be <span style="color:#0060df">some goofy shit<span> made up for fun </b>. The article may be really fun to make and write because it rules. Relevant discussion may be found on the <a style="color:#0060df" title="Talk:{page name}" href="https://toyhou.se/{character extension}/comments">talk page</a>. Please do not remove this message until this page stops being a little game for me. <span style="text-size: smaller">(<span style="color:#0060df">Learn how and when to remove this template message</span>)</span>"
+
+    Additional Wikipedia templates can be found here: https://en.wikipedia.org/w/index.php?title=Wikipedia:Template_index/Cleanup&useskin=vector
+-->
+
+<table name="Problem flair box">
+    <tbody style=": rgb(32, 33, 34);
+                direction: ltr;    
+                font-family: sans-serif;
+                font-size: 11.375px;        
+                line-height: 18.2px">
+                <tr>
+                    <td style="background-color: rgb(251, 251, 251);
+                        border-bottom-color: rgb(162, 169, 177);
+                        border-bottom-style: solid;
+                        border-bottom-width: 0.733333px;
+                        border-collapse: separate;
+                        border-image-outset: 0;
+                        border-image-repeat: stretch;
+                        border-image-slice: 100%;
+                        border-image-source: none;
+                        border-image-width: 1;
+                        border-left-color: rgb(242, 133, 0);
+                        border-left-style: solid;
+                        border-left-width: 9.53333px;
+                        border-right-color: rgb(162, 169, 177);
+                        border-right-style: solid;
+                        border-right-width: 0.733333px;
+                        border-top-color: rgb(162, 169, 177);
+                        border-top-style: solid;
+                        border-top-width: 0.733333px;
+                        box-sizing: border-box;
+                        color: rgb(32, 33, 34);
+                        direction: ltr;
+                        font-family: sans-serif;
+                        font-size: 11.375px;
+                        line-height: 18.2px;
+                        margin-bottom: 0px;
+                        margin-left: 65.1167px;
+                        margin-right: 65.1167px;
+                        margin-top: 0px">
+                        <div>
+                        <img alt="" width="100px" src="https://upload.wikimedia.org/wikipedia/en/thumb/f/f2/Edit-clear.svg/60px-Edit-clear.svg.png">
+                        <!-- replace this image src with
+                                "https://upload.wikimedia.org/wikipedia/en/thumb/b/b4/Ambox_important.svg/60px-Ambox_important.svg.png" for general problem indicator
+                                "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Unbalanced_scales.svg/68px-Unbalanced_scales.svg.png" if you're saying something is wrong/biased
+                                "https://upload.wikimedia.org/wikipedia/en/thumb/f/f2/Edit-clear.svg/60px-Edit-clear.svg.png" if you're saying something is a mess and needs cleanup
+                                "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Coin_Icon.svg/75px-Coin_Icon.svg.png" if you're saying this was done for a bribe
+                                "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Man_walking_icon_1410105361.svg/35px-Man_walking_icon_1410105361.svg.png" if you want to say there's too much 'human-centrism' (hehe)
+                                -->                        
+                        </div>
+                    </td>
+                    <td>
+                        <div>
+                          This article <b>may require  <span  style="color:#0060df" title="{fake wiki name}:cleanup">cleanup</span> to meet {fake wiki name}'s  <span  style="color:#0060df" title="{fake wiki name}:Manual of Style">quality standards.</span></b> It appears that much of the contents of this  page are composed of <a  style="color:#0060df" href="https://en.wikipedia.org/wiki/Filler_text" title="Filler text (also placeholder text or dummy text) is text that shares some characteristics of a real written text, but is random or otherwise generated. The process of using filler text is sometimes called greeking, although the text itself may be nonsense, or largely Latin... ">placeholder text.</a> Please help <span  style="color:#0060df" title="{fake wiki name}:cleanup">improve this article</span> if you can; the <a href="https://toyhou.se/{character extension}/comments" style="color:#0060df" title="Talk:{article name}">talk page</a> may contain suggestions.
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+       
+        <hr>
+
+<!-- This is for the sidebar to the right with the pictures in it, that floats next to text continuing down the page. It should be sort of responsive on mobile, but you'll need to watch the length of your lines. -->
+        <div name="top-of-page picture sidebar"
+        style="
+            margin-left: 5px;
+            background: #F0F0F4;
+            border:solid black 1px;
+            text-align: center;
+            border-spacing: 3px;
+            color: black;
+            font-size: 88%;
+            line-height: 1.5em;
+            float: right;
+            padding: 0px;">
+           
+            <p style="border-top: solid #F0F0F4 7px;
+                border-left: solid rgb(240,240,244) 7px;
+                border-right: solid #F0F0F4 7px;
+                font-size:125%;
+                padding-bottom:0;
+            ">
+                <strong>{{!Character Full Name!}} </strong>
+            </p>
+
+           <!-- This picture is a placeholder - you can use any picture you like. I typically just use the character's avatar. -->
+            <img src="https://f2.toyhou.se/file/f2-toyhou-se/characters/26383819?1710940827"
+                width="95%"
+                style="
+                padding-top: 0%;
+                border: 1px solid;"
+                class="fr-fic fr-dii"
+                height="188.22878">
+           
+            <p style="padding-top: 7px;
+                padding-left: 7px;
+                padding-right: 7px;
+            ">{{!Character Full Name!}} in {place, date, etc}</p>
+
+           <!-- this is a table. The code for a new row is <tr></tr>, and each column in that row is <td></td>. The span style code ( <span style="font-weight: bold; text-align: left; padding-left: 1px;"></span>) will make the header column text properly bold. -->
+            <div>
+                <table style="
+                padding: 2px;
+                width: 230px;
+                margin: auto;
+                border: hidden;
+                text-align:left;
+                font-size:11px;
+                 ">
+                      <tr style="vertical-align: top;">
+                          <td><span style="font-weight: bold; text-align: left; padding-left: 1px;">Born</span></td>    
+                          <td>{{!date of birth MM/DD/YYYY!}}, {birth location}
+                      </td>
+                   
+                        <tr style="vertical-align: top;">
+                            <td>    <span style="font-weight: bold; text-align: left; padding-left: 1px;">Died</span></td>
+                            <td> {If they died, when did they die? And where?} </td>
+                        </tr>
+
+                        <tr style="vertical-align: top;">
+                            <td><span style="font-weight: bold; text-align    : left; padding-left: 1px;"> Other pertinent info</span></td >
+                            <td>What else should we know about your character? You can link related characters, list off crimes or activities they were involved in, and so on. Check out real Wikipedia pages for inspiration!</td>
+                        </tr>
+
+                       <tr style="vertical-align: top;">
+                            <td><span style="font-weight: bold; text-align    : left; padding-left: 1px;"> Usage rules</span></td >
+                            <td>Absolutely none - frankenstein it and share/sell it, create wacky color variants, whatever. I don't care. Go nuts.</td>
+                        </tr>
+
+                        <tr style="vertical-align: top;">
+                            <td><span style="font-weight: bold; text-align    : left; padding-left: 1px;">Code Credit</span></td >
+                            <td>Don't bother unless you want to. I'd like to see a link to your pages though, if you use this - comment with a link or something.</td>
+                        </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- write your intro paragraphs here -->
+        <p>
+        <strong>{{!Character Full Name!}}</strong> (born {original name if there is one}, {{!date of birth MM/DD/YYYY!}}, if they died instead say date of birth-date of death}) {is/was <!-- (pick the former unless they're dead in-universe) -->} <a href="#Footnote1" style="color: #0060df; text-decoration: underline; vertical-align: super; font-size: smaller;" title="{Full fake citation}">[1]</a><a id="Return1" name="Return1"></a>
+        <!-- format all fake citations like this - do not actually link them to anywhere off the page. This will allow you to jump to the footnotes at the bottom and add "realness". Add jokes or something to keep it fun for you; remember to always use the same exact name as the link you use, and not to repeat any names/links. -->
+        {name their job or what they're notable for}.  
+       
+        <!-- From here just like. Write in what you think is worth writing. Use paragraph breaks to separate paragraphs so that they look right, not line breaks. -->
+        This is how you write <span style="color: #0060df; text-decoration: underline;" title="{It's hovertext! Boo!}">something that should have a wiki page</span> without linking offsite, and this is how you write
+    <span style="color: #ba0000; text-decoration: underline;" title="some nonsense without a wikipedia page (page does not exist)">some nonsense without a wikipedia page</span> that should probably have a page one day. Have fun with it! Go nuts. </p>
+       
+        <p>You can find <a href="https://toyhou.se/2258257.haven" style="color: #0060df; text-decoration: underline;" title="Haven - an OC of mine. Used for the preview image. Note: his page is quite edgy, but there are profile-specific warnings on there I think.">an example</a> of this skin in practice here.</p>
+
+       <p>Here's an example of two footnotes<a href="#Footnote2a" style="color: #0060df; text-decoration: underline; vertical-align: super; font-size: smaller;" title="Ackles, Jensen (2024). Why I ship Destiel like 'Fedex' or whatever the girlies on TikTok say. The Guardian. Archived from the original on 17 May 2024. Retrieved 17 May 2024.">[2]</a><a id="Return2" name="Return2"></a> that link to slightly different parts of the same page...</p>
+       
+        <p>... because I figure it'll be good to see how it looks in the footnotes section <a href="#Footnote2b" style="color: #0060df; text-decoration: underline; vertical-align: super; font-size: smaller;" title="Ackles, Jensen (2024). Why I ship Destiel like 'Fedex' or whatever the girlies on TikTok say. The Guardian. Archived from the original on 17 May 2024. Retrieved 17 May 2024.">[2]</a><a id="Return2" name="Return2"></a>! </p>
+       
+        <p>The way to use this page is mostly spelled out in comments in the code. Placeholder text is denoted with curly brackets ({, }) in order to make it easier to use     <span style="color: #0060df; text-decoration: underline;" title="A search function that is included in most code editors, especially Notepad++ which I personally use for any proper coding.">CTRL + F</span> to clean everything up. The code is messy and was made by an amateur, but it can be used without Premium and there are kind of extensive comments explaining everything you'll need to do to work with it, so it shouldn't be too hard. I didn't know that <a href="https://safehou-se.vercel.app/" style="color: #0060df; text-decoration: underline;" title="Safehou-se is a site that allows you to input templates created by various coders on toyhou.se and makes them easily editable for users that don't understand code.">safehou-se</a> existed when I made it so while I'm working on it, it's only partially safehou-se compatible, and you'll ned to do some work yourself.</p>
+       
+        <p>Note that the sidebar to the right - the "character info card", as it were - will push the table of contents down. Mine looks lopsided on this page because there's only so much you need to know, but if yours looks weirdly empty for a time, put some more nonsense in this intro section. Maybe make up a controversy or two or comment on something someone else has said about them. Point is, filling this space will make that look better - the table of contents and the info card just don't sit nicely next to each other so I made it so they couldn't do that.</p>
+       
+        <p>This page is particularly meant to mimic the <em>Vector</em> wikipedia skin, an older look from their current skin. You can view the vector skin on regular wikipedia pages by appending "?useskin=vector" to the end of any wikipedia page you visit, or by using <a style="color: #0060df; text-decoration: underline;" title="This extension automatically restores the old Wikipedia Layout and Design by appending ?useskin=vector& to Wikipedia URLs." href="https://addons.mozilla.org/en-US/firefox/addon/wikipedia-vector-skin/"> Amanano's Wikipedia Vector Skin firefox add-on</a>.  </p>
+       
+        <p>Please turn off WYSIWYG to use this, or it'll break... some things. Not everything! but some. And you won't be able to use hovertext for jokes and stuff.</p>
+       
+<!-- Table of Contents -->
+<div name="table  of contents"
+    style="
+        width: 230px;
+        background: #F0F0F4;
+        border:solid black 1px;
+        border-spacing: 3px;
+        color: black;
+        font-size: 88%;
+        line-height: 1.5em;
+        float: left;
+        display: inline-block;">
+       
+        <p style="text-align:center;
+            margin-top: 1em;
+            font-size: 105%;
+            margin-bottom: 0.25em;
+            padding: 0;
+            line-height: 1.375;">
+       
+        <strong>Contents</strong> [<span style="color: #0060df;">Hide</span>]</p>
+       
+        <div>                    
+            <ol>
+           
+                <!-- Each <li>...</li> item should have a link to the main header. Any sub-headers will have to be given their spacing with the   non-breaking space character because the ordered list tag is kind of a pain in the ass to do subheaders with. Use the <br> tag to create a new line.-->
+                <li><a href="#Code" style="color: #0060df;" title="Jump to the code">Full code</a></li>
+                <li><a href="#Section 1" style="color: #0060df;" title="Jump to Section 1">Section 1</a><br>
+                         1.1 <a href="#Subsection 1" style="color: #0060df;" title="Jump to Subsection 1">Subsection 1</a><br>
+                         1.2  <a href="#Subsection 2" style="color: #0060df;" title="Jump to Subsection 2">Subsection 2</a><br>
+                </li>
+                <li><a href="#Extras" style="color: #0060df;" title="Jump to Extras">Extras</a><br>
+                         2.1 <a href="#Tables" style="color: #0060df;" title="Jump to Tables">Tables</a><br>
+                         2.2  <a href="#Quotes" style="color: #0060df;" title="Jump to Quotes">Quotes</a><br>
+                         2.3  <a href="Images" style="color: #0060df;" title="Jump to Images">Images</a><br>
+
+               </li>
+                <li><a href="#References" style="color: #0060df;" title="Jump to References">References</a></li>                    
+            </ol>
+        </div>
+    </div>
+           
+    <!-- This is to make sure the table of contents doesn't float next to any blocks of text. -->
+    <hr style="outline: solid 2px #00000000;">
+   
+    <!-- the block holding all my code. -->
+        <h1 name="Code"
+    style="color: #000000;
+        margin-bottom: 6px;
+        padding: 0;
+        font-family: 'Linux Libertine','Georgia','Times','Source Serif Pro',serif;
+        line-height: 1.375;
+        border-bottom-style: solid;
+        border-width: 1px;
+        border-color: #ededf0;">
+           
+        <a id="Code" name="Code"></a>
+        Full Code</h1>    
+        <p><a href="https://toyhou.se/26383819.f2u-wikipedia-vector-skin-code/30526710.code" style="color: #0060df; text-decoration: underline;" >Click this link to see the full code.</a></p>
+
+   <!-- First empty section - I use this for background/basic history, early life, that sort of thing.-->
+    <h1 name="Section1"
+    style="color: #000000;
+        margin-bottom: 6px;
+        padding: 0;
+        font-family: 'Linux Libertine','Georgia','Times','Source Serif Pro',serif;
+        line-height: 1.375;
+        border-bottom-style: solid;
+        border-width: 1px;
+        border-color: #ededf0;">
+           
+        <a id="Section1" name="Section1"></a>
+        Section 1</h1>    
+               
+        <p>This is the first real body section of the text. If you have subheaders, you know how this goes, there's usually a paragraph of basic introduction to the topic and then the subheaders come in to distinguish things further, like so:</p>
+                  
+        <h2 style="
+            color: rgb(0, 0, 0);
+            direction: ltr;
+            font-family: sans-serif;
+            font-size: 13.65px;
+            font-weight: 700;
+            line-height: 21.8333px">
+        <a id="Subheader1" name="Subheader1"></a>
+            Subheader 1</h2>
+
+        <P>And this is the first subheader paragraph. Ho hum, lorem ipsum...</p>
+           
+            <h2 style="
+                color: rgb(0, 0, 0);
+                direction: ltr;
+                font-family: sans-serif;
+                font-size: 13.65px;
+                font-weight: 700;
+                line-height: 21.8333px
+            ">
+            <a id="Subheader2" name="Subheader2"></a>
+                Subheader 2</h2>
+
+            <P>And here's subheader 2! Armed with this, you should be able to add as many subheaders as you want. You should rename the link names and stuff to things that are easier to remember than just subheader and number or whatever but like, you'll figure it out, have fun. </p>
+           
+    <h1 name="Extras"
+    style="color: #000000;
+        margin-bottom: 6px;
+        padding: 0;
+        font-family: 'Linux Libertine','Georgia','Times','Source Serif Pro',serif;
+        line-height: 1.375;
+        border-bottom-style: solid;
+        border-width: 1px;
+        border-color: #ededf0;">
+        Extras</h1>         
+
+          <p>Additionally, here are some other elements you might like...</p>
+
+          <h2 style="
+                color: rgb(0, 0, 0);
+                direction: ltr;
+                font-family: sans-serif;
+                font-size: 13.65px;
+                font-weight: 700;
+                line-height: 21.8333px
+            ">
+            <a id="Tables" name="Tables"></a>
+            Tables</h2>
+           
+            <p>Most wikipedia tables look something like this. In order to get the right look, please try not to accidentally drop any of the style elements, and in order to make sure it doesn't shuffle a bunch of lines around, please keep an eye on how many <td></td> sections you have in each row (enclosed by <tr></tr>).</p>
+
+            <p>These are probably best written in a visual editor like <a href="https://th.circlejourney.net/#" title="Circlejourney is a visual editor specifically designed to allow you to preview your Toyhou.se code as you write it." style="color: #0060df; text-decoration: underline;">Circlejourney</a>.</p>
+
+            <p>If you want to make the table narrower, adjust the "max-width" attribute in the style="" section of the table - but try to make sure it stays a percent value!</p>
+     
+                <table style="
+                    max-width: 100%;
+                    border: 1px solid #A2A9B1;
+                    border-collapse: collapse;
+                    collapse-width: 100%;
+                    background-color: #F8F9FA;
+                    line-height: 1.6;
+                    margin-bottom: 15px;
+                ">
+
+                    <!-- This is for the header row in specific.-->
+
+                    <tr style="background-color: #eaecf0;">
+                        <td style="
+                            text-align: center;
+                            font-weight: bold;
+                            border: 1px solid #A2A9B1;
+                        ">
+                            Header Column 1
+                        </td>
+                    
+                        <td style="
+                            text-align: center;
+                            font-weight: bold;
+                            border: 1px solid #A2A9B1;
+                        ">
+                            Header Column 2
+                        </td>
+                       
+                        <td style="
+                            text-align: center;
+                            font-weight: bold;
+                            border: 1px solid #A2A9B1;
+                        ">
+                            Header Column 3
+                        </td>
+                    </tr>
+                   
+                    <!-- This should cover all your potential non-header rows. -->
+                    <tr>
+                        <td style="
+                            border: 1px solid #A2A9B1;       
+                        ">
+                            <p>First column information. You can pretend that this is a link by using more tags inside, just like any other paragraph.</p>
+
+                            <P>You don't actually need paragraph tags unless you want to write multiple pargraphs in here.</P>
+                        </td>
+                      
+                        <td style="
+                            border: 1px solid #A2A9B1;
+                        ">
+                            <p>And here is the second column. </p>
+
+                            <P>Be careful - if you forget how many columns you have and add a third, you'll have a weird-looking, broken table. </P>
+                        </td>
+                      
+                        <td style="
+                            border: 1px solid #A2A9B1;
+                        ">
+                            <p>The columns will expand to, either the width of what you put in them, or a width that is calculated by the code that I don't personally understand. </p>
+
+                            <p> Point is, it'll contain all your text. </p>
+
+                            <p> If you have a really short snippet for one column, though, it'll display as much narrower than the others.</p>
+                        </td>
+                    </tr>
+                
+                    <!-- More specialty stuff -->
+                    <tr style="
+                        background-color: #CCFFCC;
+                    ">
+                        <td style="
+                            border: 1px solid #A2A9B1; 
+                        ">
+                            <p>Some tables have green or red rows. This is the hex code for a red cell: <span style="background-color: #FFAAAA">#FFAAAA</span></p>
+
+                            <p>This example inputs a green row, but if you want red cells instaed, replace the backgruond color of the <tr></tr> tags with the red hex code instead.</p>
+
+                        </td>
+                      
+                        <td style="
+                            border: 1px solid #A2A9B1;
+                        ">
+                            <p>Some tables have images like small icons or flags in them. While icons can come from <a style="color: #0060df; text-decoration: underline;" title="Font Awesome is a website that supplies a number of icons for use to various websites. Toyhou.se allows you to use Font Awesome premium icons, even without a paid Toyhou.se account!" href="https://fontawesome.com">Font Awesome</a>, if you want it to be colored properly - such as in a country's flag - you'll probably be best off using unicode emojis. </P>
+                                <p>This is the flag of Kazakhstan: 🇰🇿<br>
+                                but for some people it may display as the letters KZ instead, and sometimes only a □.</p>
+                                <p>Try to use unicode characters and emojis specifically, or there's a greater risk that some platforms won't display them properly.</p>
+                        </td>
+                       
+                        <td style="
+                            background-color: #FFCCFF;
+                            border: 1px solid #A2A9B1;
+                        ">
+                            <p>This is how you only color one specific cell instead of the entire row. It's currently colored with the color #FFCCFF, a sort of pinkish-purple.</p>
+                        </td>
+                    </tr>
+                </table>
+
+        <h2 style="
+                color: rgb(0, 0, 0);
+                direction: ltr;
+                font-family: sans-serif;
+                font-size: 13.65px;
+                font-weight: 700;
+                line-height: 21.8333px
+            ">
+            <a id="Quotes" name="Quotes"></a>
+            Quotes</h2>
+
+            <p>Wikipedia puts quotes, and some other things, like math equations sometimes, in indented blocks.</p>
+           
+            <p style="margin-left: 30px">This is a quote block, indented from the other blocks. If you keep typing in here, like I'm doing, you can even see that the indent is maintained across multiple lines, so the quote is visibly separated from the rest of the text, even though there aren't outlines or anything on it! </p>
+
+        <h2 style="
+                color: rgb(0, 0, 0);
+                direction: ltr;
+                font-family: sans-serif;
+                font-size: 13.65px;
+                font-weight: 700;
+                line-height: 21.8333px
+            ">
+            <a id="Images" name="Images"></a>
+            Images</h2>
+        
+            <!-- This picture floats to the right. -->
+            <div name="Picture 1"
+                style="
+                    margin-left: 5px;
+                    background: #F0F0F4;
+                    border:solid #A2A9B1 1px;
+                    text-align: center;
+                    border-spacing: 3px;
+                    color: black;
+                    font-size: 88%;
+                    line-height: 1.5em;
+                    float: right;
+                    padding: 5px;
+                    max-width: 200px;
+            ">
+       
+                    <!-- This is another placeholder, for the picture- you can use any picture you like. I got this from the Wikipedia page for the PC.. -->
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/IBM_PC_XT_color.jpg/500px-IBM_PC_XT_color.jpg"
+                        style="
+                        width: 100%;
+                        border: 1px #A2A9B1 solid;"
+                        >
+                   
+                    <p style="padding-top: 7px;
+                        padding-left: 7px;
+                        padding-right: 7px;
+                        padding-bottom: 7px;
+                        text-align: left;
+                    ">
+                        This is where you should put the caption. On Wikipedia, these tend to be a little bit long.<br>
+                        This particular image is from <a href="https://en.wikipedia.org/wiki/IBM_Personal_Computer?useskin=vector" style="color: #0060df;" title="This is a link to the real Wikipedia page to the IBM personal computer, where I got this image.">Wikipedia's article on IBM Computing,</a> and shared under a <a href="https://creativecommons.org/licenses/by-sa/3.0/" style="color: #0060df; text-decoration: underline;" title="This is a link that explains what that means. I like creative commons licenses and wish people knew more about how they worked.">CC BY-SA 3.0 license</a>. 
+                    </p>
+                </div>
+               
+            <p>This is mostly a paragraph standing in to let you see what it looks like when you insert an image. It's not really relevant for this part, except that this is the part where the code for putting in images is mostly held and explained.</p>
+            
+            <p>However, the images look really bad if they make it all the way down to the references page and they extend way down the page compared to the other stuff. So I have to pad this out a decent bit.</p>
+
+            <P>Lorem ipsum...</P>
+
+            <P>...dolor sic amet or whatever it says, i'm writing this out by hand...</P>
+
+            <p>The reason this next image is this far down the page is because they look bad stacked next to each other. Don't do that - give them some room to breathe.</p>
+
+            <!-- This is an image that floats to the left. Most wikipedia pages DO NOT actually do this, but I want to give you the option anyway.-->
+            <div name="Picture 2"
+                style="
+                    margin-right: 5px;
+                    background: #F0F0F4;
+                    border:solid #A2A9B1 1px;
+                    text-align: center;
+                    border-spacing: 3px;
+                    color: black;
+                    font-size: 88%;
+                    line-height: 1.5em;
+                    float: left;
+                    padding: 5px;
+            ">
+                <!-- This is another placeholder, for the picture. I'm making this into a miniature gallery based on a question someone asked. For just one picture, just use the contents from the Picture 1 div and add a "max-width" style element to the broader divider.  -->
+
+                <div name="Gallery entry 1"
+                    style="float: left;
+                           max-width: 200px;
+                ">    
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Ficusxylem.jpg/435px-Ficusxylem.jpg"
+                         style="width: 100%;
+                                border: 1px #A2A9B1 solid;
+                    ">
+                       
+                   <p style="padding-top: 7px;
+                             padding-left: 7px;
+                             padding-right: 7px;
+                             padding-bottom: 7px;
+                             text-align: left;
+                   ">
+                      1. This is a picture of... let me just share the caption from Wikipedia itself:  
+                      <br>Photos showing xylem elements in the shoot of a fig tree (Ficus alba): crushed in hydrochloric acid, between slides and cover slips
+                  </p>
+                </div>
+
+                <div name="Gallery entry 2"
+                    style="float: left;
+                           max-width: 200px;
+                ">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Ficusxylem.jpg/435px-Ficusxylem.jpg"
+                         style="width: 100%;
+                                border: 1px #A2A9B1 solid;
+                    ">
+    
+                   <p style="padding-top: 7px;
+                             padding-left: 7px;
+                             padding-right: 7px;
+                             padding-bottom: 7px;
+                             text-align: left;
+                   ">
+                      2. This is the same picture. It's here twice because this is showing off how to make a mini-gallery but I didn't feel like finding a new photo. 
+                      <br>The image is released under a <a href="https://creativecommons.org/licenses/by-sa/3.0/" style="color: #0060df; text-decoration: underline;" title="This is a link that explains what that means. I like creative commons licenses and wish people knew more about how they worked.">CC BY-SA 3.0 license</a>, and text from Wikipedia is shared under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color: #0060df; text-decoration: underline; " title="This is a (slightly different!) link that explains what THAT means. I like creative commons licenses and wish people knew more about how they worked.">CC BY-SA 4.0 license</a>.
+                    </p>
+                    </div>
+                </div>
+
+            <P>I'm just gonna go grab some random copypastas to pad this space out, because lorem ipsum is <em>booooo-ring</em>.</P>
+            
+            <p>If you ask Rick Astley for a copy of the movie “UP”, he cannot give you it as he can never give you up. But, by doing that, he is letting you down, and thus, is creating something known as the Astley Paradox.<a href="#Footnote3" style="color: #0060df; text-decoration: underline; vertical-align: super; font-size: smaller;" title="Unknown Author. 'Rick Astley Copypasta', r/copypasta on Reddit. Retrieved from the original on December 8, 2024.">[3]</a><a id="Return3" name="Return3"></a></p>
+
+            <p>This is actually a great excuse for me to demonstrate more fake citations so that's cool I guess. </p>
+        
+            <P>The FitnessGram™ Pacer Test is a multistage aerobic capacity test that progressively gets more difficult as it continues. The 20 meter pacer test will begin in 30 seconds. Line up at the start. The running speed starts slowly, but gets faster each minute after you hear this signal. [beep] A single lap should be completed each time you hear this sound. [ding] Remember to run in a straight line, and run as long as possible. The second time you fail to complete a lap before the sound, your test is over. The test will begin on the word start. On your mark, get ready, start.<a href="#Footnote4" style="color: #0060df; text-decoration: underline; vertical-align: super; font-size: smaller;" title="FitnessGram. 'FitnessGram Pacer Test', fitnessgrampacertest.com. Retrieved from the original on December 8, 2024.">[4]</a><a id="Return4" name="Return4"></a></P>
+
+            <p>Today when I walked into my economics class I saw something I dread every time I close my eyes. Someone had brought their new gaming laptop to class. The Forklift he used to bring it was still running idle at the back. I started sweating as I sat down and gazed over at the 700lb beast that was his laptop. He had already reinforced his desk with steel support beams and was in the process of finding an outlet for a power cable thicker than Amy Schumer’s thigh. I start shaking. I keep telling myself I’m going to be alright and that there’s nothing to worry about. He somehow finds a fucking outlet. Tears are running down my cheeks as I send my last texts to my family saying I love them. The teacher starts the lecture, and the student turns his laptop on. The colored lights on his RGB Backlit keyboard flare to life like a nuclear flash, and a deep humming fills my ears and shakes my very soul. The entire city power grid goes dark. The classroom begins to shake as the massive fans begin to spin. In mere seconds my world has gone from vibrant life to a dark, earth-shattering void where my body is getting torn apart by the 150mph gale force winds and the 500-decibel groan of the cooling fans. As my body finally surrenders, I weep, as my school and my city go under. I hate gaming laptops.<a href="#Footnote5" style="color: #0060df; text-decoration: underline; vertical-align: super; font-size: smaller;" title="U/R2isThatYOU. '[OC] I fucking hate gaming laptops',  r/copypasta on Reddit. Retrieved from the  original on December 8, 2024.">[5]</a><a id="Return5" name="Return5"></a></p>
+
+
+<!-- References section..-->
+<h1 name="references title"
+     style="color: #000000;
+        margin-bottom: 0em;
+        padding: 0;
+        font-family: 'Linux Libertine','Georgia','Times','Source Serif Pro',serif;
+        line-height: 1.375;
+        border-bottom-style: solid;
+        border-width: 1px;
+        border-color: #ededf0;">
+         References</h1>
+    <a id="References" name="References"></a>
+
+    <!-- If you want to reference other Wikipedia pages, there are other sections than just "References" that can go in here as well - bibliography, etc. Reference other Wikipedia pages for this -  you should have all the pieces you need to put them together -->
+        <ol style="
+        font-family: sans-serif;
+        font-size: 10.2375px;
+        font-style: normal;
+        line-height: 16.3833px;
+        overflow-wrap: break-word;
+        padding-right: 10.2375px;"
+     type="1">
+      
+         <!-- everything inside this <li> tag is ONE footnote. If you want to have two or more (you should!) you'll need to copy the entire <li>...</li> section. -->
+             <li>
+             <!-- This is the anchor to link the inline footnote to the footer. Don't put anything in here - it should be empty. -->
+             <a id="Footnote1" name="Footnote1"></a>
+            
+             <!--This holds the "jump up" links - if you have two instances of the same footnote, for whatever reason, you should put in a, b, c... etc to differentiate which instance goes where. Taking this out means jumping to the footnotes will leave you there, whereas using them will let you jump across the entire page like on the real Wikipedia. -->
+             <a href="#Return1" style=" color: #0060df; text-decoration: underline;" title="Jump up.">^</a>
+ 
+            <!-- This is the actual citation. You can reference real wikipedia citations for additional formatting reference. This will take a while, sorry, no real getting around that in my experience. -->
+            {Last name of fake author}, {first name of fake author} ({Fake year}). <u style="color: #0060df;">{Fake title of book or website or whatever, this will look like a fake link}</u> <strong>{Number of some page(s) of book}</strong> (<em>doi:{fake doi numerical string}.</em>
+            </li>
+
+             <!-- This is an example citation. -->
+             <li>
+              <a id="Footnote2" name="Footnote2"></a>
+             <!-- This is how you do two (or more!) links to the same citation. This isn't super common in real Wikipedia pages, but it can help your realism a bit to have a bunch of footnotes and save you some time making something up. -->
+             ^ <a href="#Return2a" style=" color: #0060df; text-decoration: underline;" title="Jump up.">a</a>, <a href="#Return2b" style=" color: #0060df; text-decoration: underline;" title="Jump up.">b</a>
+            Ackles, Jensen (2024). <u style="color: #0060df;">Why I ship Destiel like 'Fedex' or whatever the girlies on TikTok say</u> <em> The Guardian.</em> <u style="color: #0060df;">Archived <i class="fas fa-external-link-alt"></i></u> from the original on 17 May 2024. Retrieved 17 May 2024. (Also not a real outgoing link - this does not exist.)
+            </li>
+
+            <li>
+                <a id="Footnote3" name="Footnote3"></a>
+                <a href="#Return3" style=" color: #0060df; text-decoration: underline;" title="Jump up.">^</a>
+                Unknown Author. <u style="color: #0060df;">'Rick Astley Copypasta'</u>, <em>r/copypasta on Reddit.</em> Retrieved from <u style="color: #0060df">the original <i class="fas fa-external-link-alt"></i></u> (not an actual outgoing link but this is a real citation lol) on December 8, 2024.
+            </li>
+        
+            <li>
+                <a id="Footnote4" name="Footnote4"></a>
+                <a href="#Return4" style=" color: #0060df; text-decoration: underline;" title="Jump up.">^</a>
+                FitnessGram. <em>'FitnessGram Pacer Test'</em>,  <u style="color: #0060df;">fitnessgrampacertest.com</u>. Retrieved from the  <u style="color: #0060df;">original <i class="fas fa-external-link-alt"></i></u> (also a real citation with a fake link) on December 8, 2024.
+            </li>
+           
+            <li>
+                <a id="Footnote5" name="Footnote5"></a>
+                <a href="#Return5" style=" color: #0060df; text-decoration: underline;" title="Jump up.">^</a>
+                U/R2isThatYOU. <em>'[OC] I fucking hate gaming laptops'</em>,  <em>r/copypasta on Reddit.</em> Retrieved from the  <u style="color: #0060df;">original <i class="fas fa-external-link-alt"></i></u> (again: real citation, fake link) on December 8, 2024.
+            </li>
+           
+            <li>Enis, P. 2024. <em>Don't be afraid to get sillay with it. The main reason I like having these and going through all the effort is so I can make really stupid jokes in here.</em> 125-128. <em>(doi:10.1934/026338811155806297)</em></li>
+
+        </ol>
+       
+        <hr>
+
+<!-- This is actually a necessary section so you don't lose your footnotes! I'm not sure why, but that's how it works; otherwise things get messy. -->
+<p style="
+    border:1px solid black;
+    padding: 5px;
+    color: #a2a9b1;">
+   
+    <!-- This is categories. You can find an explanation of them over here on Wikipedia: https://en.wikipedia.org/wiki/Help:Category . You can take this out if you like. I break them up vertically this way because it's easier for me to see and keep track of - but they're meant to sit next to one another like a list.  -->
+    <a href="https://en.wikipedia.org/wiki/Help:Category?useskin=vector" style="color: #0060df;">Categories</a>: 
+      <span style="color: #0060df;">{add}</span> | 
+      <span style="color: #0060df;">{some}</span> | 
+      <span style="color: #0060df;">{categories}</span> | 
+      <span style="color: #0060df;">{if you want}</span> | 
+      <span style="color: #0060df;">{to imply your character}</span> | 
+      <span style="color: #0060df;">{is related to other things}</span> |  
+      <span style="color: #0060df;">{going on in your world!}</span> | 
+      <span style="color: #0060df;">{I'd link this to}</span> | 
+      <span style="color: #0060df;">{characters in the setting.}</span> | 
+      <span style="color: #0060df;">{Reference wikipedia for this if you need direction!}</span> </p>
+</div>
+
+</div>
+<!-- This is where the main background color should end. -->
+
+<!-- Footer - you can take out the second, slightly darker background color if you like - but also take out all of the 'color:#000' tags as well! -->
+
+<div name="footer" class="container"
+    style="background-color:#F6F6F6;
+    font-family:sans-serif;
+    font-size: 15px;
+    min-width:100%;
+    width:100%;
+    padding:15px;
+    margin:0;
+">
+
+    <div class="container" name="footer-text" style="padding:0; margin:0; min-width:100%">  
+        <div style="font-family:sans-serif;
+            min-width=100%;
+            padding: 0.5em 1;
+            font-size: 0.75em;
+            padding-left: 5px;
+            margin-bottom: 20px;
+            color: #000;
+        ">
+
+            <p>This page was last edited on {day} {month, spelled-out} {year in XXXX format}, at {time} (UTC).</p>
+
+            <!-- This section is written to mimic the boilerplate disclaimer text on Wikipedia itself, which reads:
+                "Text is available under the Creative Commons Attribution-ShareAlike 4.0 License; additional terms may apply. By using this site, you agree to the Terms of Use and Privacy Policy. Wikipedia® is a registered trademark of the Wikimedia Foundation, Inc., a non-profit organization."
+              Do not state that your text is available under a CC Attribution-Sharealike 4.0 License under ANY TERMS if you have any qualms about 'character theft'. I don't and if someone lifts elements from my characters I really don't  particularly care, but even I would rather not have it on there, because this is essentially you granting permission for people to copy large chunks of your profile for this character. Instead, make something else up.
+            You can take out the credit part if you want. I originally made the code for a particular OC of mine and figured I might as well share it, so that's why it's like that.
+            You also don't need to credit Wikipedia. I like Wikipedia a lot, which is why I made the skin in the first place. So I don't mind shouting them out lol.
+            You can also take out this section entirely. It's up to you.-->
+
+               <p><a style="color: #0060df;" href="https://toyhou.se/26383819.f2u-wikipedia-vector-skin-code">Code is available</a> under standard free-to-use agreements as can be found on-site; haphazardly written by <a style="color: #0060df;" href="https://toyhou.se/OozeAndGooArt">OozeAndGooArt</a>. Layout is strongly ispired by the Wikipedia formatting and website;. By visiting this page, you agree to nothing. {Fake wiki name}® is an unregistered trademark of Nothing At All., a non-existent organization. All thanks to <a style="color: #0060df;" href="https://www.wikipedia.org/">Wikipedia®</a> and the <a style="color: #0060df;" href="https://wikimediafoundation.org/">Wikimedia Foundation, Inc.</a>, neither of which this page has any connection to outside of parody-style reference.</p>
+        </div>
+
+        <!-- bottom boilerplate links - the "d-none d-md-flex" class in the header make it so that they vanish on smaller screens and the additional "d-none d-lg-flex" class on some lines mean that they only show up on full-size screens. This is to stop it from splitting into two lines unexpectedly. You can also remove this, make it so that the blue text links places (it currently doesn't), or rewrite them to be funny. -->
+            <div
+            class="d-none d-md-flex"
+            style="
+                font-family:sans-serif;
+                text-align:center;
+                max-width: 100%;
+                padding: 0.5em 1;
+                font-size: 0.75em;
+                color: #0060df;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+                justify-content: space-between;
+                margin-bottom: 20px;
+            ">
+                <div style="overflow: hidden; text-: ellipsis; white-space: nowrap;">
+                    <p class="text-truncate"> </p>
+                </div>
+               
+                <div style="overflow: hidden; text-: ellipsis; white-space: nowrap;">
+                    <p class="text-truncate">Privacy policy</p>
+                </div>
+       
+                <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                    <p class="text-truncate">About Wipikedia</p>
+                </div>
+       
+                <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                    <p class="text-truncate">Disclaimers</p>
+                </div>
+       
+                <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                    <p class="text-truncate">Contact Wipikedia</p>
+                </div>
+       
+                <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                    <p class="text-truncate">Code of Conduct</p>
+                </div>
+       
+                <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+                    class="d-none d-lg-flex">
+                    <p class="text-truncate">Developers</p>
+                </div>
+       
+                <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+                    class="d-none d-lg-flex">
+                    <p class="text-truncate">Statistics</p>
+                </div>
+       
+                <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+                    class="d-none d-lg-flex">
+                    <p class="text-truncate">Cookie statement</p>
+                </div>
+
+                <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                    <p class="text-truncate">Fuck Mobile</p>
+                </div>
+               
+                <div style="overflow: hidden; text-: ellipsis; white-space: nowrap;">
+                    <p class="text-truncate"> </p>
+                </div>
+            </div>
+       
+       
+            <!-- Stickers - Wikipedia has two stickers at the bottom of most pages.-->
+            <div style="
+                justify-content: flex-end;                
+                text-align: right;
+                flex:flex-end;
+                width: 100%;
+                background-color:#F6F6F6;
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+            ">
+
+              <!-- This sticker parodies the "A Wikimedia Project" sticker. It's the one that says "A Ridiculous Project". 
+                You can use other icons from Font Awesome to use as your image, or include an actual image instead of using an icon. The "text-shad0w" elements creating my chromatic abberation look can be removed or adjusted as you please.
+                If you want to copy other effects, W3Schools offers a lot of CSS and HTML tricks for adding font adjustments - but note that an icon (the <i></i> element) is considered a text character, NOT an image, and you'll need to use text tricks rather than image tricks. 
+                You can also make an image for this icon, but I didn't because I didn't feel like it. --> 
+
+                <div style="font-family:sans-serif;
+                    font-size: 0.75em;
+                    margin: 10px;
+                    margin-top:0;
+                    color: #000;
+                    text-align:center;
+                    width: 170px;
+                    height: 80px;
+                    border: solid 2px;
+                    border-color: #a5a5a5;
+                    border-radius: 5px;
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                ">
+
+                    <div>
+                        <i class="fa-regular fa-trillium" style="font-size:50px; padding:10px; color: #000000;
+                        text-shadow:
+                        1px 1px 0px rgb(0,237,255),
+                        -1px 1px 0px #F30,
+                        1px -1px 0px #0FF,
+                        -1px -1px 0px #5f5;">
+                        </i>
+                    </div>
+       
+                    <div>
+                        <p style="padding: 0px;">a <br>
+                        <strong style="font-size:13px; font-family:Helvetica;" class="text-truncate">RIDICULOUS</strong>
+                        <br>project</p>
+                    </div>
+                </div>
+
+             <!-- This sticker parodies the "Powered By MediaFire" sticker. It's the one that says "Powered By Nonsense". 
+                  I wanted to put a gradient over the icon, but I couldn't quite figure out how. -->
+       
+                <div style="font-family:Helvetica;
+                    font-size: 0.75em;
+                    margin: 20px;
+                    margin-top:0;
+                    width: 170px;
+                    height: 80px;
+                    color: #000;
+                    text-align:center;
+                    border: solid 2px;
+                    background-image: linear-gradient(rgba(255,255,255,0) 0%, #ffffff 100%);
+                    border-color: #a5a5a5;
+                    border-radius: 5px;
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                ">
+                    <div>
+                        <i style="font-size:50px; padding:10px; color: #d0005c;" class="fa-sharp fa-solid fa-gear-complex-code"></i>
+                    </div>
+       
+                    <div style="">
+                        <p style="font-size:15px;padding:px;">Powered By <br>
+                        <strong style="font-size:px">Nonsense</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+</div>
